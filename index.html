@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пошаговая инструкция: покупка прокси IPv4 (Канада) на PX6</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #5b6474;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --px6-btn: #b35c20;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-item {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .summary-key {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      border-color: #cbd5e1;
+    }
+
+    .hint-time {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Alert box */
+    .alert {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin: 16px 0 0;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: #92400e;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .alert-icon {
+      font-size: 18px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    /* Step cards */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .step-card.completed {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.completed .step-num {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .step-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .check-btn:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .step-card.completed .check-btn {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .step-body p {
+      margin-bottom: 10px;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    .step-body ul, .step-body ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    .step-body li {
+      margin-bottom: 6px;
+    }
+
+    /* Visual mockup of PX6 card */
+    .px6-mock {
+      margin: 18px 0 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      max-width: 560px;
+    }
+
+    .px6-mock-head {
+      background: #f3f4f6;
+      text-align: center;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .px6-mock-sub {
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #374151;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .px6-mock-sub span {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .px6-mock-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .px6-mock-row.split {
+      grid-template-columns: 110px 1fr 100px 1fr;
+    }
+
+    .px6-mock-label {
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: right;
+      color: #111827;
+      border-right: 1px solid #e5e7eb;
+      text-transform: uppercase;
+    }
+
+    .px6-mock-val {
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .px6-field {
+      width: 100%;
+      border: 2px solid var(--primary);
+      background: #f8fbff;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .px6-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .px6-mock-foot {
+      padding: 12px;
+    }
+
+    .px6-fake-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--px6-btn);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .px6-fake-btn:hover {
+      opacity: 0.94;
+    }
+
+    /* Data format box */
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .code-box .label {
+      color: #94a3b8;
+    }
+
+    .code-box .val {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* FAQ */
+    .faq-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-section h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    details:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--primary);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    .footer-cta {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-cta h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .footer-cta p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-white:hover {
+      background: #f1f5f9;
+    }
+
+    @media (max-width: 680px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero, .step-card, .faq-section {
+        padding: 20px 16px;
+      }
+
+      .step-header {
+        flex-direction: column;
+      }
+
+      .px6-mock-row.split {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .px6-mock-row {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .px6-mock-label {
+        font-size: 11px;
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Липкая полоса прогресса -->
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-label" id="progressText">Выполнено: 0 из 5 шагов</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Главный блок -->
+    <section class="hero">
+      <div class="badge">Пошаговая инструкция для клиента</div>
+      <h1>Как купить прокси на PX6 за 3 минуты</h1>
+      <p class="hero-sub">
+        Следуйте шагам ниже, чтобы купить правильный прокси с первого раза. Отмечайте выполненные шаги — так вы точно ничего не пропустите.
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-key">Тип прокси</div>
+          <div class="summary-val">IPv4 (в одни руки)</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-key">Страна</div>
+          <div class="summary-val">🇨🇦 Canada</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-key">Кол-во и срок</div>
+          <div class="summary-val">1 шт. · 1 месяц</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-key">Стоимость</div>
+          <div class="summary-val">~120 ₽ / мес</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://px6.net/?r=800660" target="_blank" rel="noopener noreferrer">
+          Открыть сайт PX6 →
+        </a>
+        <span class="hint-time">Откроется в новой вкладке · Занимает 2–3 минуты</span>
+      </div>
+
+      <div class="alert alert-danger">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <strong>Важно, чтобы не потратить деньги зря:</strong> покупайте именно <strong>IPv4 Прокси («Выдаются в одни руки»)</strong>.
+          НЕ выбирайте <em>IPv6</em> и НЕ выбирайте <em>IPv4 Shared (общие)</em> — они не подойдут для работы.
+        </div>
+      </div>
+    </section>
+
+    <!-- Шаги -->
+    <section class="steps">
+
+      <!-- Шаг 1 -->
+      <article class="step-card" data-step="1">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <div class="step-num">1</div>
+            <h2 class="step-title">Перейдите на сайт и зарегистрируйтесь</h2>
+          </div>
+          <button class="check-btn" type="button" onclick="toggleStep(1)">○ Отметить шаг</button>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>Нажмите кнопку ниже, чтобы перейти на официальный сайт сервиса PX6.</li>
+            <li>В правом верхнем углу нажмите <strong>«Регистрация»</strong> (или <strong>«Вход»</strong>, если у вас уже есть аккаунт).</li>
+            <li>Укажите свою действующую почту (email) и придумайте пароль.</li>
+            <li>Подтвердите почту, если придёт письмо (проверьте папку «Спам», если его нет во «Входящих»).</li>
+          </ol>
+          <p>
+            <a class="btn-secondary" href="https://px6.net/?r=800660" target="_blank" rel="noopener noreferrer">
+              Перейти на PX6.net ↗
+            </a>
+          </p>
+        </div>
+      </article>
+
+      <!-- Шаг 2 -->
+      <article class="step-card" data-step="2">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <div class="step-num">2</div>
+            <h2 class="step-title">Выберите нужные параметры прокси</h2>
+          </div>
+          <button class="check-btn" type="button" onclick="toggleStep(2)">○ Отметить шаг</button>
+        </div>
+        <div class="step-body">
+          <p>
+            На главной странице (или в разделе <strong>«Купить»</strong>) найдите карточку <strong>«IPv4 Прокси»</strong> с подписью <em>«Подходят для всех сайтов. Выдаются в одни руки»</em> и выставьте параметры точно как на образце ниже:
+          </p>
+
+          <!-- Визуальный образец формы PX6 -->
+          <div class="px6-mock" aria-label="Образец заполнения формы на сайте PX6">
+            <div class="px6-mock-head">IPv4 Прокси</div>
+            <div class="px6-mock-sub">Подходят для <strong>всех</strong> сайтов. <span>Выдаются в одни руки</span></div>
+            <div class="px6-mock-row">
+              <div class="px6-mock-label">Страна</div>
+              <div class="px6-mock-val">
+                <div class="px6-field"><span>🇨🇦 Canada</span><span>▾</span></div>
+              </div>
+            </div>
+            <div class="px6-mock-row split">
+              <div class="px6-mock-label">Кол-во</div>
+              <div class="px6-mock-val">
+                <div class="px6-field"><span>−</span><span>1</span><span>+</span></div>
+              </div>
+              <div class="px6-mock-label">Период</div>
+              <div class="px6-mock-val">
+                <div class="px6-field"><span>1 месяц</span><span>▾</span></div>
+              </div>
+            </div>
+            <div class="px6-mock-row">
+              <div class="px6-mock-label">Цена</div>
+              <div class="px6-mock-val"><span class="px6-price">120.00 ₽</span></div>
+            </div>
+            <div class="px6-mock-foot">
+              <a class="px6-fake-btn" href="https://px6.net/?r=800660" target="_blank" rel="noopener noreferrer">Купить</a>
+            </div>
+          </div>
+
+          <div class="alert alert-warning">
+            <span class="alert-icon">💡</span>
+            <div>
+              <strong>Сверьте перед нажатием «Купить»:</strong> блок называется именно <strong>IPv4 Прокси</strong>, страна — <strong>Canada</strong>, количество — <strong>1</strong>, период — <strong>1 месяц</strong>.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Шаг 3 -->
+      <article class="step-card" data-step="3">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <div class="step-num">3</div>
+            <h2 class="step-title">Оформите и оплатите заказ</h2>
+          </div>
+          <button class="check-btn" type="button" onclick="toggleStep(3)">○ Отметить шаг</button>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>Нажмите коричневую кнопку <strong>«Купить»</strong>.</li>
+            <li>В открывшемся окне проверьте параметры заказа (протокол <strong>HTTPS</strong> обычно стоит по умолчанию — его можно переключить на SOCKS5 в любой момент после покупки).</li>
+            <li>Если на балансе аккаунта 0 ₽, сервис предложит пополнить баланс — выберите удобный способ оплаты (банковская карта, СБП, электронный кошелёк или криптовалюта).</li>
+            <li>Подтвердите оплату и завершите покупку прокси.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Шаг 4 -->
+      <article class="step-card" data-step="4">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <div class="step-num">4</div>
+            <h2 class="step-title">Найдите данные купленного прокси</h2>
+          </div>
+          <button class="check-btn" type="button" onclick="toggleStep(4)">○ Отметить шаг</button>
+        </div>
+        <div class="step-body">
+          <p>Сразу после оплаты прокси выдаётся мгновенно:</p>
+          <ol>
+            <li>Откройте в верхнем меню раздел <strong>«Прокси»</strong> (личный кабинет).</li>
+            <li>В таблице вы увидите свой купленный прокси (Канада 🇨🇦) и 4 параметра подключения:</li>
+          </ol>
+
+          <div class="code-box">
+            <div><span class="label">IP-адрес (Хост):</span> <span class="val">123.45.67.89</span></div>
+            <div><span class="label">Порт (HTTP / SOCKS5):</span> <span class="val">8000</span></div>
+            <div><span class="label">Логин:</span> <span class="val">ваш_логин</span></div>
+            <div><span class="label">Пароль:</span> <span class="val">ваш_пароль</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Шаг 5 -->
+      <article class="step-card" data-step="5">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <div class="step-num">5</div>
+            <h2 class="step-title">Отправьте данные прокси нам для настройки</h2>
+          </div>
+          <button class="check-btn" type="button" onclick="toggleStep(5)">○ Отметить шаг</button>
+        </div>
+        <div class="step-body">
+          <p>
+            Скопируйте полученные данные (или просто пришлите скриншот строки с прокси из личного кабинета) в наш рабочий чат.
+          </p>
+          <div class="cta-row">
+            <button class="btn-secondary" type="button" onclick="copyTemplate()">
+              📋 Скопировать шаблон сообщения
+            </button>
+            <span class="copy-feedback" id="copyFeedback">✓ Шаблон скопирован!</span>
+          </div>
+
+          <div class="alert alert-success">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>Готово!</strong> После получения данных мы подключим прокси и проверим его работу. Не забудьте продлить прокси через 1 месяц в том же личном кабинете (на почту придёт напоминание).
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Частые вопросы -->
+    <section class="faq-section">
+      <h2>Частые вопросы</h2>
+
+      <details>
+        <summary>Можно ли оплатить российской банковской картой?</summary>
+        <p>Да, на PX6 доступны популярные способы оплаты, включая банковские карты РФ, СБП, электронные кошельки и криптовалюту. Доступные методы показываются на этапе пополнения баланса.</p>
+      </details>
+
+      <details>
+        <summary>Какой протокол выбрать: HTTP(S) или SOCKS5?</summary>
+        <p>Оставьте стандартный вариант при покупке (обычно HTTPS). На PX6 тип протокола можно переключить в один клик прямо в личном кабинете в любой момент — доплачивать за это не нужно.</p>
+      </details>
+
+      <details>
+        <summary>Почему нельзя купить более дешёвый IPv6 или IPv4 Shared?</summary>
+        <p>IPv6 поддерживается далеко не всеми сайтами и сервисами, а IPv4 Shared используют сразу несколько человек — из-за этого сервисы могут блокировать доступ. Индивидуальный IPv4 («в одни руки») работает стабильно и принадлежит только вам.</p>
+      </details>
+
+      <details>
+        <summary>Что делать, если прошло больше 5 минут, а прокси не появился?</summary>
+        <p>Проверьте баланс в правом верхнем углу кабинета PX6: часто деньги сначала зачисляются на баланс, после чего нужно вернуться на главную страницу, выбрать IPv4 (Canada, 1 шт., 1 месяц) и повторно нажать «Купить» — сумма спишется с баланса мгновенно.</p>
+      </details>
+    </section>
+
+    <!-- Финальный призыв -->
+    <section class="footer-cta">
+      <div>
+        <h3>Готовы оформить прокси?</h3>
+        <p>Перейдите на сайт по ссылке ниже — вся покупка займёт не больше 3 минут.</p>
+      </div>
+      <a class="btn-white" href="https://px6.net/?r=800660" target="_blank" rel="noopener noreferrer">
+        Перейти на PX6 →
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const totalSteps = 5;
+    const completed = new Set();
+
+    function updateProgress() {
+      const count = completed.size;
+      const pct = Math.round((count / totalSteps) * 100);
+      document.getElementById('progressText').textContent = `Выполнено: ${count} из ${totalSteps} шагов`;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function toggleStep(num) {
+      const card = document.querySelector(`.step-card[data-step="${num}"]`);
+      const btn = card.querySelector('.check-btn');
+      if (completed.has(num)) {
+        completed.delete(num);
+        card.classList.remove('completed');
+        btn.textContent = '○ Отметить шаг';
+      } else {
+        completed.add(num);
+        card.classList.add('completed');
+        btn.textContent = '✓ Выполнено';
+      }
+      updateProgress();
+    }
+
+    function copyTemplate() {
+      const text = [
+        'Данные прокси PX6 (IPv4, Canada):',
+        'IP-адрес: ',
+        'Порт: ',
+        'Логин: ',
+        'Пароль: '
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.classList.add('show');
+        setTimeout(() => fb.classList.remove('show'), 2500);
+      });
+    }
+  </script>
+</body>
+</html>
